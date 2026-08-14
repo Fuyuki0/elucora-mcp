@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.elucora/evidence",
+  "title": "Elucora Evidence API",
+  "description": "Capture a public web source and return a portable, signed evidence receipt.",
+  "version": "1.2.0",
+  "websiteUrl": "https://elucora.com",
+  "repository": {
+    "url": "https://github.com/Fuyuki0/citeseal",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://elucora.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token using an Elucora API key created at https://elucora.com/dashboard/keys, for example \"Bearer elu_live_...\".",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
