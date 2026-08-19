@@ -3,22 +3,28 @@
 Capture a public web source and return a portable, cryptographically signed evidence receipt.
 
 Elucora is a hosted MCP server. There is nothing to install: point your client at
-`https://elucora.com/mcp` and send an API key.
+`https://elucora.com/mcp`. Two of the four tools need no API key at all, so a client can verify
+and read receipts before anyone signs up for anything.
 
 An agent can seal the exact page, PDF, or JSON field behind a claim, hand the receipt to
 someone else, and have them verify it without trusting Elucora's dashboard or its API.
 
 ## Tools
 
-| Tool | What it does |
-|---|---|
-| `elucora_capture` | Fetches a public HTTP(S) source, preserves the original bytes, optionally pins an exact quote or JSON Pointer, and returns a signed receipt. Consumes quota and contacts the source. |
-| `elucora_get_receipt` | Retrieves a receipt with its current signature result and transparency proof. |
-| `elucora_verify` | Verifies a stored receipt's signature by id. |
+| Tool | Key required | What it does |
+|---|---|---|
+| `elucora_verify` | No | Checks whether a receipt is genuine and unaltered, and what source bytes it covers. |
+| `elucora_get_receipt` | No | Reads a receipt: source, sealed passage, signature status, Bitcoin anchor state. |
+| `elucora_capture` | Yes | Fetches a public HTTP(S) source, preserves the original bytes, optionally pins an exact quote or JSON Pointer, and returns a signed receipt. Consumes quota and contacts the source. |
+| `elucora_attest` | Yes | Seals a SHA-256 hash the caller already holds, for content with no URL. Proves the content existed then and has not changed since — not where it came from. Consumes quota. |
+
+The free tier is 500 receipts a month with no card.
 
 ## Connecting
 
-Create an API key at [elucora.com/dashboard/keys](https://elucora.com/dashboard/keys), then:
+`elucora_verify` and `elucora_get_receipt` work with no credentials. For the two tools that
+contact a source or spend quota, create an API key at
+[elucora.com/dashboard/keys](https://elucora.com/dashboard/keys), then:
 
 ```json
 {
@@ -48,6 +54,18 @@ external URL and consumes the account's monthly quota.
 
 A valid receipt proves integrity, issuer, and time. It does not prove that the source was
 telling the truth.
+
+## Limits, stated before you find them
+
+- **Captures are HTTP, not a browser.** A page that renders its content with JavaScript is captured
+  as the shell the server sent. Filings, feeds, APIs and article pages are exactly right; single
+  page applications and social posts are not.
+- **Elucora is trusted at the moment of capture.** The receipt proves what Elucora was served.
+  Everything after that instant is verifiable without trusting Elucora at all.
+- **No affidavit.** Nothing here is offered as court-admissible; that is a matter for a court and
+  its rules, not for a vendor.
+- **One operator, and a young log.** Both are publicly countable at
+  [elucora.com/transparency](https://elucora.com/transparency).
 
 ## Verifying without Elucora
 
